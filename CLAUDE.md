@@ -35,8 +35,17 @@ Outbound was running for months without shipping — only 8 of 183 Instantly cam
 
 Use the `outbound-copy` skill (`.claude/skills/outbound-copy/SKILL.md`, checklist in [`context/07-copy-generation-rules.md`](context/07-copy-generation-rules.md)) rather than drafting copy freehand — it runs every draft through the hard-claims, brand-voice, proof-point, segment-fit, and format gates before showing it to you, so the back-and-forth of catching a banned claim or off-brand phrase after the fact shouldn't be necessary. It also QAs a pasted draft you already wrote. Works from this directory (open Claude Code here, or `cd` into it) since it's scoped to this project.
 
+## Keeping this repo current
+
+This directory is a git repo (`git init`'d 2026-08-14) specifically so context changes are diffable instead of silently overwritten — commit after every refresh, not just when it's convenient.
+
+- **`sync-campaign-state` skill** — pulls live campaign status/metrics from Lemlist and Instantly via MCP into `sync/campaign-state-snapshot.md`. Read-only against `context/`; it never edits the narrative files itself.
+- **`context-refresh` skill** — the actual staleness fix. Runs `sync-campaign-state`, cross-checks every `context/*.md` file against live tool state and the source Notion pages, drafts precise edits, flags anything that's a judgment call rather than a fact, and commits on approval. Run it every Monday (5 min minimum) and any time a session surfaces a fact that contradicts a file here — don't wait for the calendar if you already know something's wrong.
+
+This directory went stale for three weeks (last touched 2026-07-28, no version tracking) before this section existed — that's the failure mode both skills exist to close.
+
 ## Where the full source material lives
 
 - The frameworks, hooks, and rules from the three Deep Research reports are distilled into [`context/08-copy-and-messaging-playbook.md`](context/08-copy-and-messaging-playbook.md) and [`context/09-measurement-and-dashboard-design.md`](context/09-measurement-and-dashboard-design.md). Their full verbatim artifacts (all 32 ATS templates, six-step persona sequence scripts, SQL, warehouse schema field lists, wireframes, and both reports' legal/compliance sections) are **not** duplicated here — see the [Deep Research pages](https://app.notion.com/p/joinsolutions/Outbound-Sales-Context-39649e036cae810097a5f4fe697814a4) in Notion.
 - Superseded/historical pages live under [Outdated Resources](https://app.notion.com/p/3a049e036cae81a093d8e8a01f7cfa95) in the same Notion tree — check there before assuming something was never tried.
-- This directory should be refreshed the next time Wave 2 status changes materially (launch, a confirmed sign-off, or new results) — don't let it go stale the way the Notion tree did.
+- Run `context-refresh` (see above) the next time Wave 2 status changes materially, and on the weekly cadence regardless — don't let it go stale the way the Notion tree did.
